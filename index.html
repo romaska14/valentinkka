@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Валентинка 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #f7c6d9;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 15px;
+  }
+
+  button {
+    padding: 15px 35px;
+    font-size: 26px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #e0e0e0;
+    transition: 0.2s;
+  }
+
+  #yes {
+    background: #ff4da6;
+    color: white;
+  }
+
+  /* Скрімер */
+  #screamer {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+
+  #screamer video {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Ти будеш моєю валентинкою?? 💖</h1>
+
+<div class="buttons">
+  <button id="yes" onclick="yesClick()">Так 😍</button>
+  <button id="no" onclick="noClick()">Ні 😔</button>
+</div>
+
+<div id="screamer">
+  <video id="video" src="скрімер.mp4" preload="auto"></video>
+</div>
+
+<script>
+let noCount = 0;
+let yesSize = 26;
+
+const noTexts = [
+  "Ні 😔",
+  "Ти впевнена?",
+  "Прям точно впевнена?",
+  "Може передумаєш?",
+  "Ну будь ласка 🥺",
+  "Я ж старався...",
+  "Сердечко розіб'ється 💔",
+  "Останній шанс!",
+  "Ну серйозно?",
+  "Ще раз подумаєш?",
+  "Мені буде сумно 😢",
+  "Дуже сумно 😭",
+  "Точно-точно ні?",
+  "А якщо я куплю шоколад? 🍫",
+  "Ну хоча б шанс…",
+  "Це вже боляче 💔",
+  "Майже кінець...",
+  "Останнє попередження!",
+  "Ти ризикуєш 😨",
+  "НЕ НАТИСКАЙ 😱"
+];
+
+function yesClick() {
+  document.body.innerHTML = `
+    <h1>Ти зробила правильний вибір 😌</h1>
+    <p>З прошедшим днем святого Валентина</p>
+    <div style="font-size:90px">🐱💖</div>
+  `;
+}
+
+function noClick() {
+  noCount++;
+
+  yesSize += 8;
+  document.getElementById("yes").style.fontSize = yesSize + "px";
+
+  if (noCount < noTexts.length) {
+    document.getElementById("no").innerText = noTexts[noCount];
+  }
+
+  if (noCount >= 20) {
+    showScreamer();
+  }
+}
+
+function showScreamer() {
+  const s = document.getElementById("screamer");
+  const video = document.getElementById("video");
+  s.style.display = "flex";
+
+  video.currentTime = 0;
+  video.volume = 1;
+  video.play().catch(() => {});
+
+  if (video.requestFullscreen) video.requestFullscreen();
+}
+
+// Автоскрімер через 15 секунд, якщо користувач нічого не натискає
+setTimeout(showScreamer, 15000);
+</script>
+
+</body>
+</html>
